@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "alarmbudget"
+version = "0.1.0"
+description = "Conformal alert thresholds for partner data feeds, sized by a weekly false-alarm budget."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "alarmbudget contributors" }]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "duckdb>=1.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+alarmbudget = "alarmbudget.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/alarmbudget"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".tmp", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
